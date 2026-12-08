@@ -32,7 +32,7 @@ function Timeline({ year, label, forecast }: { year: number; label: string; fore
         </div>
         <div className="w-1 bg-ink" />
         <div className="flex-1 bg-red-100 px-3 py-2 text-red-900">
-          {forecast ? "Майбутні рішення АМКУ ще не відомі. Список заморожено, перевіримо, коли вони з'являться" : `Сервіс не бачить: рішення АМКУ ${year + 1}–2026. Ними перевіряємо`}
+          {forecast ? "Майбутні рішення АМКУ ще не відомі. Список заморожено, перевіримо, коли вони з'являться" : `Сервіс не бачить: рішення АМКУ після ${label}. Ними перевіряємо`}
         </div>
       </div>
     </div>
@@ -200,8 +200,8 @@ export default function BacktestPage() {
           <section className="rounded-2xl border-2 border-ink bg-white p-6">
             <p className="text-xs font-bold uppercase tracking-wider text-muted">Головний результат</p>
             <p className="mt-2 text-2xl font-extrabold leading-snug text-ink">
-              Зі 100 компаній, які сервіс поставив на верх списку наприкінці {year} року,{" "}
-              <span className="text-red-700">{hits100} отримали рішення АМКУ</span> у {year + 1}–2026 роках.
+              Зі 100 компаній, які сервіс поставив на верх списку станом на {cutoffLabel(year, data.cutoffDate)},{" "}
+              <span className="text-red-700">{hits100} отримали рішення АМКУ</span> пізніше.
             </p>
             <p className="mt-2 text-base text-muted">
               Якби ті ж 100 компаній обирали навмання з того самого списку, покараних було б близько{" "}
@@ -214,7 +214,7 @@ export default function BacktestPage() {
                 <p className="mt-2 text-xs text-muted">Кожен квадрат — одна компанія з топ-100. <span className="font-semibold text-red-700">Червона</span> — покарана пізніше.</p>
               </div>
               <dl className="grid gap-3 text-sm">
-                <div><dt className="text-muted">Компаній без рішення на кінець {year}</dt><dd className="text-xl font-bold text-ink">{num(data.population)}</dd></div>
+                <div><dt className="text-muted">Компаній без рішення на {cutoffLabel(year, data.cutoffDate)}</dt><dd className="text-xl font-bold text-ink">{num(data.population)}</dd></div>
                 <div><dt className="text-muted">З них АМКУ покарав пізніше</dt><dd className="text-xl font-bold text-ink">{num(data.totalCaught)} <span className="text-sm font-normal text-muted">({pct0(data.baseRate)})</span></dd></div>
                 <div><dt className="text-muted">Скільки з покараних пізніше стояли у верхніх 10 % списку</dt><dd className="text-xl font-bold text-ink">{num(inTop10pct)} <span className="text-sm font-normal text-muted">({pct0(data.recallTop10Pct)})</span></dd></div>
               </dl>
